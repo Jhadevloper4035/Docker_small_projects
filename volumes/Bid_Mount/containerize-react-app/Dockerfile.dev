@@ -1,0 +1,32 @@
+FROM node:22-alpine 
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci 
+
+COPY . .
+
+CMD [ "npm" , "start" ]
+
+#  docker run --rm -d -p 3000:3000 -v ./public:/app/public -v ./src:/app/src react-app:dev  
+
+ #whats is bid mount do 
+ # To mount a local source code directory from the host machine into a container, allowing a development server inside the container to detect code changes on the host and automatically hot-reload.
+
+
+# --------------------------------------------------|
+
+#| Local folder |  conatiner folder |
+#| `./public`   | `/app/public`    |
+#| `./src`      | `/app/src`       |
+
+# ---------------------------------------------------|
+
+#This means:
+
+# Any changes in your local src or public folders
+# Are instantly reflected inside the running container
+# Allowing React Fast Refresh / Hot Reloading to work perfectly.
+
