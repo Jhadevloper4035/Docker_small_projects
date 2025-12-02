@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # MongoDB Service
+  mongo:
+    image: mongo:7.0
+    container_name: notes-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: notes
+    networks:
+      - notes-network
+
+  # Node.js API Service
+  api:
+    build: .
+    container_name: notes-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/notes
+      - PORT=3000
+      - NODE_ENV=production
+    depends_on:
+      - mongo
+    networks:
+      - notes-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+networks:
+  notes-network:
+    driver: bridge
+
+volumes:
+  mongo-data:

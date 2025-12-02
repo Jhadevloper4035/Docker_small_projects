@@ -1,0 +1,1 @@
+docker run --rm --name mongosh -it --network compose1_default mongodb/mongodb-community-server:7.0-ubuntu2204 mongosh mongodb://key-value-user:key-value-password@compose1-db-1/key-value-db 

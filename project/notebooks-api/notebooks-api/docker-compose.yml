@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  # MongoDB Service
+  mongo:
+    image: mongo:7.0
+    container_name: notebooks-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: notebooks
+    networks:
+      - notebooks-network
+
+  # Node.js API Service
+  api:
+    build: .
+    container_name: notebooks-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGODB_URI=mongodb://mongo:27017/notebooks
+      - PORT=3000
+      - NODE_ENV=production
+    depends_on:
+      - mongo
+    networks:
+      - notebooks-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+networks:
+  notebooks-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
